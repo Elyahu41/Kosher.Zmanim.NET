@@ -235,6 +235,25 @@ ZmanCode Desktop App
 ------------------------
 The earlier .NET port was used to create a desktop app that is available at https://github.com/NykUser/MyZman.
 
+Code signing policy
+------------------------
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+The `Kosher.Zmanim.dll` files in the NuGet package are built from this repository by the
+[publish workflow](.github/workflows/publish.yml) on GitHub-hosted runners, then Authenticode-signed before packing.
+Each signing request is approved by hand.
+
+Team roles:
+* Committers and reviewers: [Elyahu41](https://github.com/Elyahu41)
+* Approvers: [Elyahu41](https://github.com/Elyahu41)
+
+Changes from anyone else come in through pull requests and are reviewed by a reviewer before merging.
+
+Privacy policy
+------------------------
+This library will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
+It makes no network requests at all: every calculation runs locally.
+
 Disclaimer:
 -----------
 __While I did my best to get accurate results, please double check before relying on these zmanim for <em>halacha lemaaseh</em>__.

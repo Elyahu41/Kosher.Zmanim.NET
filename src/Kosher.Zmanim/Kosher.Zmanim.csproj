@@ -20,6 +20,8 @@
     <Authors>Elyahu41</Authors>
     <Company>Elyahu41</Company>
     <Product>Kosher.Zmanim.NET</Product>
+    <!-- Keep the DLL's product version exactly <Version> (no "+commit"): SignPath checks it when signing. -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Description>A complete, accurate port of the KosherJava Zmanim API (3.1.0) to .NET. Calculates sunrise, sunset, twilight and Jewish halachic times (zmanim) with the NOAA, NREL SPA, Jean Meeus and USNO algorithms, and provides the Jewish calendar (holidays, parshah, daf yomi, molad, tefila rules) and Hebrew date formatting. Uses only native .NET types (DateTimeOffset, DateOnly, TimeOnly, TimeSpan, TimeZoneInfo) - no NodaTime. Results are verified against KosherJava itself.</Description>
     <Copyright>Copyright © 2004-2026 Eliyahu Hershfeld (KosherJava). .NET port copyright © 2026 Elyahu41.</Copyright>
     <PackageLicenseExpression>LGPL-2.1-only</PackageLicenseExpression>
