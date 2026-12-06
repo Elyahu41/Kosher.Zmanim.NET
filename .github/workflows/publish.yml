@@ -14,7 +14,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      actions: read # lets SignPath download the unsigned build artifact
       id-token: write # lets the job request the GitHub OIDC token used by Trusted Publishing
     steps:
       - uses: actions/checkout@v4
@@ -35,54 +34,8 @@ jobs:
           fi
       - name: Test
         run: dotnet test --configuration Release
-      - name: Build
-        run: dotnet build src/Kosher.Zmanim/Kosher.Zmanim.csproj --configuration Release
-
-      # Authenticode signing through SignPath Foundation (see "Code signing policy" in README.md).
-      # Skipped until the SIGNPATH_ORGANIZATION_ID repository variable is set, so releases keep working before then.
-      # Also needs variables SIGNPATH_PROJECT_SLUG and SIGNPATH_POLICY_SLUG and the secret SIGNPATH_API_TOKEN.
-      # The artifact configuration to paste into SignPath is in .signpath/artifact-configuration.xml.
-      - name: Collect DLLs to sign
-        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
-        shell: bash
-        run: |
-          echo "VERSION=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/Kosher.Zmanim/Kosher.Zmanim.csproj)" >> "$GITHUB_ENV"
-          for tfm in net8.0 net10.0; do
-            mkdir -p "to-sign/$tfm"
-            cp "src/Kosher.Zmanim/bin/Release/$tfm/Kosher.Zmanim.dll" "to-sign/$tfm/"
-          done
-      - name: Upload unsigned DLLs
-        id: upload-unsigned
-        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: kosher-zmanim-unsigned
-          path: to-sign/
-      - name: Sign with SignPath
-        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
-        uses: signpath/github-action-submit-signing-request@v3
-        with:
-          api-token: '${{ secrets.SIGNPATH_API_TOKEN }}'
-          organization-id: '${{ vars.SIGNPATH_ORGANIZATION_ID }}'
-          project-slug: '${{ vars.SIGNPATH_PROJECT_SLUG }}'
-          signing-policy-slug: '${{ vars.SIGNPATH_POLICY_SLUG }}'
-          github-artifact-id: '${{ steps.upload-unsigned.outputs.artifact-id }}'
-          wait-for-completion: true
-          # Signing waits for manual approval; allow up to 5 hours (GitHub stops jobs at 6).
-          wait-for-completion-timeout-in-seconds: 18000
-          output-artifact-directory: signed
-          parameters: |
-            version: "${{ env.VERSION }}"
-      - name: Put the signed DLLs back
-        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
-        shell: bash
-        run: |
-          for tfm in net8.0 net10.0; do
-            cp "signed/$tfm/Kosher.Zmanim.dll" "src/Kosher.Zmanim/bin/Release/$tfm/Kosher.Zmanim.dll"
-          done
-
       - name: Pack
-        run: dotnet pack src/Kosher.Zmanim/Kosher.Zmanim.csproj --configuration Release --no-build --output artifacts
+        run: dotnet pack src/Kosher.Zmanim/Kosher.Zmanim.csproj --configuration Release --output artifacts
       - name: NuGet login (OIDC -> short-lived API key)
         uses: NuGet/login@v1
         id: login
