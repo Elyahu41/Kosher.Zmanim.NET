@@ -188,7 +188,7 @@ public class AstronomicalCalendar
     /// calculation uses <see cref="GeometricZenith">geometric zenith</see> of 90° plus <see cref="AstronomicalCalculator.GetElevationAdjustment"/>. This is adjusted by the <see cref="AstronomicalCalculator"/> to add approximately 50/60 of a
     /// degree to account for 34 arcminutes of refraction and 16 arcminutes for the sun's radius for a total of <see cref="AstronomicalCalculator.AdjustZenith">90.83333°</see>. See documentation for the specific implementation of the
     /// <see cref="AstronomicalCalculator"/> that you are using.
-    /// Note: In certain cases the calculates sunset will occur before sunrise. This will typically happen when a time zone other than
+    /// Note: In certain cases the calculated sunset will occur before sunrise. This will typically happen when a time zone other than
     /// the local timezone is used (calculating Los Angeles sunset using a GMT time zone for example). In this case the sunset date
     /// will be incremented to the following date.
     /// </summary>
@@ -444,7 +444,7 @@ public class AstronomicalCalendar
     /// "https://en.wikipedia.org/wiki/Transit_%28astronomy%29">transiting</a> the <a
     /// href="https://en.wikipedia.org/wiki/Meridian_%28astronomy%29">celestial meridian</a>. The calculations used by this class
     /// depend on the <see cref="AstronomicalCalculator"/> used. If this calendar instance is <see cref="AstronomicalCalculator"/> is set to use the <see cref="NOAACalculator"/> (the default) it will calculate
-    /// astronomical noon. If the calendar instance is  to use the <see cref="SunTimesCalculator"/>, that does
+    /// astronomical noon. If the calendar instance is set to use the <see cref="SunTimesCalculator"/>, that does
     /// not have code to calculate astronomical noon, the sun transit is calculated as halfway between sea level sunrise and sea level
     /// sunset, which can be slightly off the real transit time due to changes in declination (the lengthening or shortening day). See
     /// <a href="https://kosherjava.com/2020/07/02/definition-of-chatzos/">The Definition of Chatzos</a> for details on the proper
@@ -470,7 +470,7 @@ public class AstronomicalCalendar
     /// lower <a href="https://en.wikipedia.org/wiki/Meridian_%28astronomy%29">celestial meridian</a>, or when the sun is at it's
     /// <a href="https://en.wikipedia.org/wiki/Nadir">nadir</a>. The calculations used by this class depend on the <see cref="AstronomicalCalculator"/> used. If this calendar instance is <see cref="AstronomicalCalculator">set</see> to
     /// use the <see cref="NOAACalculator"/> (the default) it will calculate astronomical midnight. If the
-    /// calendar instance is to use the <see cref="SunTimesCalculator">USNO Calculator</see>, that does not have code
+    /// calendar instance is set to use the <see cref="SunTimesCalculator">USNO Calculator</see>, that does not have code
     /// to calculate astronomical noon, midnight is calculated as 12 hours after halfway between sea level sunrise and sea level sunset
     /// of that day. This can be slightly off the real transit time due to changes in declination (the lengthening or shortening day).
     /// See <a href="https://kosherjava.com/2020/07/02/definition-of-chatzos/">The Definition of Chatzos</a> for details on the proper
