@@ -444,7 +444,7 @@ public class AstronomicalCalendar
     /// "https://en.wikipedia.org/wiki/Transit_%28astronomy%29">transiting</a> the <a
     /// href="https://en.wikipedia.org/wiki/Meridian_%28astronomy%29">celestial meridian</a>. The calculations used by this class
     /// depend on the <see cref="AstronomicalCalculator"/> used. If this calendar instance is <see cref="AstronomicalCalculator"/> is set to use the <see cref="NOAACalculator"/> (the default) it will calculate
-    /// astronomical noon. If the calendar instance is set  to use the <see cref="SunTimesCalculator"/>, that does
+    /// astronomical noon. If the calendar instance is set to use the <see cref="SunTimesCalculator"/>, that does
     /// not have code to calculate astronomical noon, the sun transit is calculated as halfway between sea level sunrise and sea level
     /// sunset, which can be slightly off the real transit time due to changes in declination (the lengthening or shortening day). See
     /// <a href="https://kosherjava.com/2020/07/02/definition-of-chatzos/">The Definition of Chatzos</a> for details on the proper

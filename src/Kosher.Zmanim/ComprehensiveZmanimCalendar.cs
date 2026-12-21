@@ -761,8 +761,8 @@ public class ComprehensiveZmanimCalendar : ZmanimCalendar
     /// <summary>
     /// This method should be used <em>lechumra</em> only and  returns <em>alos</em> (dawn) calculated using
     /// 120 minutes <em>zmaniyos</em> or 1/6th of the day before <see cref="ZmanimCalendar.GetSunriseBasedOnElevationSetting"/> (depends on the <see cref="ZmanimCalendar.UseElevation"/> setting). This is based on a 24-minute <a href="https://en.wikipedia.org/wiki/Biblical_mile">mil</a> so
-    /// the time for 5 mil is 120 minutes which is 1/6th of a day (12 * 60 / 6 = 120). The day is calculated from <see cref="ZmanimCalendar.GetSunriseBasedOnElevationSetting"/> to <see cref="ZmanimCalendar.GetSunsetBasedOnElevationSetting"/> (depends on the <see cref="ZmanimCalendar.UseElevation"/>.
-    /// The actual calculation used is <see cref="AstronomicalCalendar.GetSunset"/> - (<see cref="ZmanimCalendar.GetShaahZmanisGRA"/> * 2). Since this time is extremely early,
+    /// the time for 5 mil is 120 minutes which is 1/6th of a day (12 * 60 / 6 = 120). The day is calculated from <see cref="ZmanimCalendar.GetSunriseBasedOnElevationSetting"/> to <see cref="ZmanimCalendar.GetSunsetBasedOnElevationSetting"/> (depends on the <see cref="ZmanimCalendar.UseElevation"/>
+    /// setting). The actual calculation used is <see cref="AstronomicalCalendar.GetSunset"/> - (<see cref="ZmanimCalendar.GetShaahZmanisGRA"/> * 2). Since this time is extremely early,
     /// it should only be used <em>lechumra</em>, such as not eating after this time on a fast day, and not as the start time for
     /// <em>mitzvos</em> that can only be performed during the day.
     /// </summary>
@@ -1428,8 +1428,8 @@ public class ComprehensiveZmanimCalendar : ZmanimCalendar
     /// <summary>
     /// This method returns the latest <em>zman tfila</em> (time to recite the morning prayers) according to the opinion of the
     /// <a href="https://en.wikipedia.org/wiki/Avraham_Gombiner">Magen Avraham (MGA)</a> based on <em>alos</em> being <see cref="GetAlos120Minutes"/> before <see cref="AstronomicalCalendar.GetSunrise"/> . This time is 4 <see cref="GetShaahZmanis120Minutes"/> after <see cref="GetAlos120Minutes"/> based on the opinion that the day is calculated from a <see cref="GetAlos120Minutes"/>, 120 minutes before
-    /// sunrise to <see cref="GetTzais120Minutes"/>, 120 minutes after sunset. This is an extremely early <em>zman</em> that is a very
-    /// stringent <em>chumra</em>.
+    /// sunrise to <see cref="GetTzais120Minutes"/>, 120 minutes after sunset. This is an extremely early <em>zman</em> that is a
+    /// very stringent <em>chumra</em>.
     /// </summary>
     /// <returns>the <see cref="DateTimeOffset"/> of the latest <em>zman tfila</em>. If the calculation can't be computed such
     ///         as in the Arctic Circle where there is at least one day a year when the sun does not rise, and one where
@@ -1899,8 +1899,8 @@ public class ComprehensiveZmanimCalendar : ZmanimCalendar
     /// <summary>
     /// This method should be used <em>lechumra</em> only and returns the time of <em>plag hamincha</em> based on the
     /// opinion that the day starts at <see cref="GetAlos26Degrees"/> and ends at <see cref="GetTzais26Degrees"/>. This is calculated as
-    /// 10.75 * <see cref="GetShaahZmanis26Degrees"/> after <see cref="GetAlos26Degrees"/>. Since the <em>zman</em> is based on an extremely
-    /// early <em>alos</em> and a very late <em>tzais</em>, it should only be used <em>lechumra</em>.
+    /// 10.75 * <see cref="GetShaahZmanis26Degrees"/> after <see cref="GetAlos26Degrees"/>. Since the <em>zman</em> is based on an
+    /// extremely early <em>alos</em> and a very late <em>tzais</em>, it should only be used <em>lechumra</em>.
     /// </summary>
     /// <returns>the <see cref="DateTimeOffset"/> of the time of <em>plag hamincha</em>. If the calculation can't be computed such as northern and
     ///         southern locations even south of the Arctic Circle and north of the Antarctic Circle where the sun may not reach low
@@ -2412,7 +2412,8 @@ public class ComprehensiveZmanimCalendar : ZmanimCalendar
 
     /// <summary>
     /// This method returns the <em>tzais</em> (nightfall) based on the opinion of the <em>Geonim</em> calculated when the sun's
-    /// position <see cref="Zenith7Point083">7.083° (or 7° 5′</see>) below the western horizon. This is often referred to as 7° 5′ or 7 degrees and 5 minutes. This calculation is based on the observation of 3 medium-sized stars by Dr. Baruch (Berthold) Cohn in his
+    /// position <see cref="Zenith7Point083">7.083° (or 7° 5′</see>) below the western horizon. This is often referred to as 7° 5′ or 7 degrees
+    /// and 5 minutes. This calculation is based on the observation of 3 medium-sized stars by Dr. Baruch (Berthold) Cohn in his
     /// <em>luach</em> <a href="https://sammlungen.ub.uni-frankfurt.de/freimann/content/titleinfo/983088">Tabellen enthaltend die
     /// Zeitangaben für den Beginn der Nacht und des Tages für die Breitengrade + 66 bis -38</a> published in Strasbourg, France in
     /// 1899. This calendar was very popular in Europe, and many other calendars based their <em>tzais</em> time on it. <a href=
@@ -2449,7 +2450,7 @@ public class ComprehensiveZmanimCalendar : ZmanimCalendar
     /// This <em>zman</em> is also listed in the <a href="https://hebrewbooks.org/pdfpager.aspx?req=1927&amp;pgnum=90">Divrei
     /// Shalom Vol. III, chapter 75</a>, and <a href="https://hebrewbooks.org/pdfpager.aspx?req=892&amp;pgnum=431">Bais Av"i
     /// Vol. III, chapter 117</a>. It is also listed in the Divrei Shalom chapter 177. Since this
-    /// <em>zman</em> depends on the level of light, Rabbi Yaakov Shakow presented these degree-based calculation to Rabbi
+    /// <em>zman</em> depends on the level of light, Rabbi Yaakov Shakow presented this degree-based calculation to Rabbi
     /// <a href="https://en.wikipedia.org/wiki/Shmuel_Kamenetsky">Rabbi Shmuel Kamenetsky</a> who agreed to it.
     /// </summary>
     /// <returns>the <see cref="DateTimeOffset"/> representing the time when the sun is 7.67° below sea level. If the
@@ -3086,7 +3087,7 @@ public class ComprehensiveZmanimCalendar : ZmanimCalendar
     /// Returns the earliest time of <em>Kiddush Levana</em> according to <a href=
     /// "https://en.wikipedia.org/wiki/Yonah_Gerondi">Rabbeinu Yonah</a>'s opinion that it can be said 3 days after the
     /// <em>molad</em>. The time will be returned even if it occurs during the day when <em>Kiddush Levana</em> can't be said.
-    /// Use <see cref="GetTchilasZmanKidushLevana3Days()"/> if you want to limit the time to night hours.
+    /// Use <see cref="GetTchilasZmanKidushLevana3Days(Nullable{DateTimeOffset}, Nullable{DateTimeOffset})"/> if you want to limit the time to night hours.
     /// </summary>
     /// <returns>the <see cref="DateTimeOffset"/> representing the moment 3 days after the molad. If the <em>zman</em> will not occur on this day, a
     ///         <c>null</c> will be returned.</returns>
