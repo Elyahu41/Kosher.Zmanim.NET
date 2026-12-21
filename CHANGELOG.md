@@ -22,6 +22,8 @@ Behavior changes and additions:
   winter days near the Arctic Circle), instead of `null`. KosherJava has since made the same change. It still returns `null`
   when there is no sunset.
 * New `JewishCalendar.IsShmitaYear()` and `JewishCalendar.IsRegularTaanis()` (a fast day other than Yom Kippur), from KosherSwift.
+* New `JewishCalendar.IsSafekMukafChoma`, from KosherSwift: for a city that may have been walled from the time of Yehoshua,
+  `IsPurim()` is true on both the 14th and the 15th of Adar. `IsMukafChoma` takes precedence. It doesn't change `TefilaRules`.
 
 Fixes for KosherJava bugs (since merged into KosherJava):
 * `SPACalculator` returns `NaN` right away when the target zenith is `NaN` (a `NaN` / infinite zenith, refraction or solar

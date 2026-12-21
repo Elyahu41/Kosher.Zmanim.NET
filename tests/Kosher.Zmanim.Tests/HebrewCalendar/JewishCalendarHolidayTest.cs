@@ -71,6 +71,22 @@ public class JewishCalendarHolidayTest
         date.IsMukafChoma = false;
         AssertFalse(date.IsPurim());
 
+        // A safek mukaf choma celebrates Purim on both the 14th and 15th; mukaf choma takes precedence.
+        date.SetJewishDate(5783, JewishDate.Adar, 14);
+        date.IsSafekMukafChoma = true;
+        AssertTrue(date.IsPurim());
+        date.PlusDays(1);
+        AssertTrue(date.IsPurim());
+        date.IsMukafChoma = true;
+        AssertTrue(date.IsPurim());
+        date.MinusDays(1);
+        AssertFalse(date.IsPurim());
+        date.PlusDays(2); // 16 Adar
+        date.IsMukafChoma = false;
+        AssertFalse(date.IsPurim());
+        AssertTrue(date.Clone().IsSafekMukafChoma);
+        date.IsSafekMukafChoma = false;
+
         // In a leap year Purim falls in Adar II, so Adar (I) 14 is not Purim.
         date.SetJewishDate(5784, JewishDate.Adar, 14);
         AssertFalse(date.IsPurim());
