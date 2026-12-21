@@ -251,7 +251,7 @@ public class ZmanimCalendar : AstronomicalCalendar
 
     /// <summary>
     /// Returns <em>alos</em> (dawn) based on the time when the sun is <see cref="Zenith16Point1">16.1°</see> below the eastern <see cref="AstronomicalCalendar.GeometricZenith"/> before <see cref="AstronomicalCalendar.GetSunrise">sunrise</see>. This is based on the calculation that the time
-    /// between dawn and sunrise (and sunset to nightfall) is 72 minutes, the time that is takes to walk 4 <a href=
+    /// between dawn and sunrise (and sunset to nightfall) is 72 minutes, the time that it takes to walk 4 <a href=
     /// "https://en.wikipedia.org/wiki/Biblical_mile">mil</a> at 18 minutes a mil (<a href="https://en.wikipedia.org/wiki/Maimonides"
     /// >Rambam</a> and others). The sun's position below the horizon 72 minutes before <see cref="AstronomicalCalendar.GetSunrise">sunrise</see> in Jerusalem on
     /// the <a href="https://kosherjava.com/2022/01/12/equinox-vs-equilux-zmanim-calculations/">around the equinox / equilux</a> is
@@ -551,7 +551,7 @@ public class ZmanimCalendar : AstronomicalCalendar
     /// </summary>
     /// <returns>the <see cref="DateTimeOffset"/> representing 72 minutes after sunset. If the calculation can't be
     ///         computed such as in the Arctic Circle where there is at least one day a year where the sun does not rise,
-    ///         and one where it does not set, a <c>null</c> will be returned See detailed explanation on top of the
+    ///         and one where it does not set, a <c>null</c> will be returned. See detailed explanation on top of the
     ///         <see cref="AstronomicalCalendar"/> documentation.</returns>
     /// <seealso cref="ComprehensiveZmanimCalendar.GetTzais16Point1Degrees"/>
     public virtual DateTimeOffset? GetTzais72Minutes()
@@ -832,7 +832,7 @@ public class ZmanimCalendar : AstronomicalCalendar
     }
 
     /// <summary>
-    /// This method returns the latest <em>mincha gedola</em>,the earliest time one can pray <em>mincha</em> that is 6.5 *
+    /// This method returns the latest <em>mincha gedola</em>, the earliest time one can pray <em>mincha</em> that is 6.5 *
     /// <see cref="GetShaahZmanisGRA"><em>shaos zmaniyos</em></see> (solar hours) after <see cref="AstronomicalCalendar.GetSunrise">sunrise</see> or
     /// <see cref="AstronomicalCalendar.GetSeaLevelSunrise">sea level sunrise</see> (depending on the <see cref="UseElevation"/> setting), according
     /// to the <a href="https://en.wikipedia.org/wiki/Vilna_Gaon">GRA</a>. <em>Mincha gedola</em> is the earliest
