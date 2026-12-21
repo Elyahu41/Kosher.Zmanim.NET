@@ -2091,7 +2091,7 @@ public class ComprehensiveZmanimCalendar : ZmanimCalendar
     /// "https://en.wikipedia.org/wiki/Eliezer_ben_Samuel">Yereim (Rabbi Eliezer of Metz)</a> calculated as 18 minutes or 3/4 of a
     /// 24-minute <a href="https://en.wikipedia.org/wiki/Biblical_mile">mil</a> before sunset. According to the Yereim, <em>bain
     /// hashmashos</em> starts 3/4 of a mil before sunset and <em>tzais</em> or nightfall starts at sunset. If the calculated time is before <see cref="ZmanimCalendar.GetPlagHaminchaGRA"><em>plag hamincha</em></see>
-    /// (on very short winter days), a <c>null</c> will be returned.
+    /// (on very short winter days), <em>plag hamincha</em> will be returned.
     /// </summary>
     /// <returns>the <see cref="DateTimeOffset"/> of 18 minutes before sunset. If the calculation can't be computed such as in the
     ///         Arctic Circle where there is at least one day a year when the sun does not rise, and one where it does
@@ -2100,7 +2100,7 @@ public class ComprehensiveZmanimCalendar : ZmanimCalendar
     /// <seealso cref="GetBainHashmashosYereim3Point05Degrees"/>
     public virtual DateTimeOffset? GetBainHashmashosYereim18Minutes()
     {
-        return ToZone(NullIfBeforePlagHaminchaGRA(GetTimeOffset(GetSunsetBasedOnElevationSetting(), JavaTime.OfMinutes(-18))));
+        return ToZone(GetPlagHaminchaGRAIfBeforePlagHaminchaGRA(GetTimeOffset(GetSunsetBasedOnElevationSetting(), JavaTime.OfMinutes(-18))));
     }
 
     /// <summary>
@@ -2140,7 +2140,7 @@ public class ComprehensiveZmanimCalendar : ZmanimCalendar
     /// "https://en.wikipedia.org/wiki/Eliezer_ben_Samuel">Yereim (Rabbi Eliezer of Metz)</a> calculated as 16.875 minutes or 3/4 of a
     /// 22.5-minute <a href="https://en.wikipedia.org/wiki/Biblical_mile">mil</a> before sunset. According to the Yereim, <em>bain
     /// hashmashos</em> starts 3/4 of a mil before sunset and <em>tzais</em> or nightfall starts at sunset. If the calculated time is before <see cref="ZmanimCalendar.GetPlagHaminchaGRA"><em>plag hamincha</em></see>
-    /// (on very short winter days), a <c>null</c> will be returned.
+    /// (on very short winter days), <em>plag hamincha</em> will be returned.
     /// </summary>
     /// <returns>the <see cref="DateTimeOffset"/> of 16.875 minutes before sunset. If the calculation can't be computed such as in the
     ///         Arctic Circle where there is at least one day a year when the sun does not rise, and one where it does
@@ -2150,7 +2150,7 @@ public class ComprehensiveZmanimCalendar : ZmanimCalendar
     public virtual DateTimeOffset? GetBainHashmashosYereim16Point875Minutes()
     {
         long totalNanos = (long)(-16.875 * MinuteNanos);
-        return ToZone(NullIfBeforePlagHaminchaGRA(GetTimeOffset(GetSunsetBasedOnElevationSetting(), JavaTime.DurationOfNanos(totalNanos))));
+        return ToZone(GetPlagHaminchaGRAIfBeforePlagHaminchaGRA(GetTimeOffset(GetSunsetBasedOnElevationSetting(), JavaTime.DurationOfNanos(totalNanos))));
     }
 
     /// <summary>
@@ -2180,7 +2180,7 @@ public class ComprehensiveZmanimCalendar : ZmanimCalendar
     /// "https://en.wikipedia.org/wiki/Eliezer_ben_Samuel">Yereim (Rabbi Eliezer of Metz)</a> calculated as 13.5 minutes or 3/4 of
     /// an 18-minute <a href="https://en.wikipedia.org/wiki/Biblical_mile">mil</a> before sunset. According to the Yereim, <em>bain
     /// hashmashos</em> starts 3/4 of a mil before sunset and <em>tzais</em> or nightfall starts at sunset. If the calculated time is before <see cref="ZmanimCalendar.GetPlagHaminchaGRA"><em>plag hamincha</em></see>
-    /// (on very short winter days), a <c>null</c> will be returned.
+    /// (on very short winter days), <em>plag hamincha</em> will be returned.
     /// </summary>
     /// <returns>the <see cref="DateTimeOffset"/> of 13.5 minutes before sunset. If the calculation can't be computed such as in the
     ///         Arctic Circle where there is at least one day a year when the sun does not rise, and one where it does
@@ -2190,39 +2190,7 @@ public class ComprehensiveZmanimCalendar : ZmanimCalendar
     public virtual DateTimeOffset? GetBainHashmashosYereim13Point5Minutes()
     {
         long totalNanos = (long)(-13.5 * MinuteNanos);
-        return ToZone(NullIfBeforePlagHaminchaGRA(GetTimeOffset(GetSunsetBasedOnElevationSetting(), JavaTime.DurationOfNanos(totalNanos))));
-    }
-
-    /// <summary>
-    /// Returns the time passed in, or <c>null</c> if it is after <see cref="ZmanimCalendar.GetSunsetBasedOnElevationSetting">sunset</see>, as can happen
-    /// on very short winter days for <em>zmanim</em> calculated from a day that extends past sunset.
-    /// </summary>
-    /// <param name="zman">the time to check</param>
-    /// <returns>the time passed in, or <c>null</c> if it is <c>null</c> or after sunset</returns>
-    private DateTimeOffset? NullIfAfterSunset(DateTimeOffset? zman)
-    {
-        DateTimeOffset? sunset = GetSunsetBasedOnElevationSetting();
-        if (zman != null && sunset != null && zman.IsAfter(sunset))
-        { // very short winter day
-            return null;
-        }
-        return zman;
-    }
-
-    /// <summary>
-    /// Returns the time passed in, or <c>null</c> if it is before <see cref="ZmanimCalendar.GetPlagHaminchaGRA"><em>plag hamincha</em></see>, as can
-    /// happen on very short winter days when a fixed offset before sunset reaches back into the morning.
-    /// </summary>
-    /// <param name="zman">the time to check</param>
-    /// <returns>the time passed in, or <c>null</c> if it is <c>null</c> or before <em>plag hamincha</em></returns>
-    private DateTimeOffset? NullIfBeforePlagHaminchaGRA(DateTimeOffset? zman)
-    {
-        DateTimeOffset? plagHamincha = GetPlagHaminchaGRA();
-        if (zman != null && plagHamincha != null && zman.IsBefore(plagHamincha))
-        { // very short winter day
-            return null;
-        }
-        return zman;
+        return ToZone(GetPlagHaminchaGRAIfBeforePlagHaminchaGRA(GetTimeOffset(GetSunsetBasedOnElevationSetting(), JavaTime.DurationOfNanos(totalNanos))));
     }
 
     /// <summary>

@@ -577,12 +577,40 @@ public class ZmanimCalendar : AstronomicalCalendar
     {
         long totalNanos = JavaMath.ToLong(-CandleLightingOffset * MinuteNanos);
         DateTimeOffset? candleLighting = GetTimeOffset(GetSeaLevelSunset(), JavaTime.DurationOfNanos(totalNanos));
-        DateTimeOffset? plagHamincha = GetPlagHaminchaGRA();
-        if (candleLighting != null && plagHamincha != null && candleLighting.IsBefore(plagHamincha))
-        { // very short winter day: candles can't be lit before plag hamincha
-            return ToZone(plagHamincha);
+        return ToZone(GetPlagHaminchaGRAIfBeforePlagHaminchaGRA(candleLighting));
+    }
+
+    /// <summary>
+    /// Returns the time passed in, or <c>null</c> if it is after <see cref="GetSunsetBasedOnElevationSetting">sunset</see>, as can happen
+    /// on very short winter days for <em>zmanim</em> calculated from a day that extends past sunset.
+    /// </summary>
+    /// <param name="zman">the time to check</param>
+    /// <returns>the time passed in, or <c>null</c> if it is <c>null</c> or after sunset</returns>
+    protected DateTimeOffset? NullIfAfterSunset(DateTimeOffset? zman)
+    {
+        DateTimeOffset? sunset = GetSunsetBasedOnElevationSetting();
+        if (zman != null && sunset != null && zman.IsAfter(sunset))
+        { // very short winter day
+            return null;
         }
-        return ToZone(candleLighting);
+        return zman;
+    }
+
+    /// <summary>
+    /// Returns the time passed in, or <see cref="GetPlagHaminchaGRA"><em>plag hamincha</em></see> if the zman occurs before <em>plag
+    /// hamincha</em>, as can happen on very short winter days when a fixed offset before sunset reaches back into the morning.
+    /// </summary>
+    /// <param name="zman">the time to check</param>
+    /// <returns>the time passed in, or <c>null</c> if it is <c>null</c>, or <see cref="GetPlagHaminchaGRA"><em>plag hamincha</em></see>
+    ///         if the zman occurs before <em>plag hamincha</em>.</returns>
+    protected DateTimeOffset? GetPlagHaminchaGRAIfBeforePlagHaminchaGRA(DateTimeOffset? zman)
+    {
+        DateTimeOffset? plagHamincha = GetPlagHaminchaGRA();
+        if (zman != null && plagHamincha != null && zman.IsBefore(plagHamincha))
+        { // very short winter day
+            return plagHamincha;
+        }
+        return zman;
     }
 
     /// <summary>

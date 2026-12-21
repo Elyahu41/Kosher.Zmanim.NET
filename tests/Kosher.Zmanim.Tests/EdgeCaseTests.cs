@@ -113,6 +113,8 @@ public class EdgeCaseTests
         Assert.True(sunsetMinusOffset < plag, "precondition: the test day must be short enough");
         Assert.Equal(plag, calendar.GetCandleLighting());
         Assert.Equal(plag.Offset, calendar.GetCandleLighting()!.Value.Offset);
+        // the same for bain hashmashos of the Yereim, 18 minutes before sunset (KosherJava 7f6f930)
+        Assert.Equal(plag, calendar.GetBainHashmashosYereim18Minutes());
 
         // on a normal day it is still the offset before sea level sunset
         var lakewood = new ComprehensiveZmanimCalendar(TestLocations.Lakewood()) { LocalDate = new DateOnly(2026, 12, 21) };
