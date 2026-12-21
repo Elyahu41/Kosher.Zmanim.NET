@@ -2897,9 +2897,10 @@ public class ComprehensiveZmanimCalendar : ZmanimCalendar
     /// Lakewood, N.J., with a longitude of -74.222, is 0.778 away from the closest multiple of 15 at -75°. This
     /// is multiplied by 4 to yield 3 minutes and 7 seconds for a <em>chatzos</em> of 11:56:53. This method is not tied
     /// to the theoretical 15° time zones, but will adjust to the actual time zone and <a
-    /// href="https://en.wikipedia.org/wiki/Daylight_saving_time">Daylight saving time</a>. On very short polar days, fixed local
-    /// <em>chatzos</em> can fall before sunrise or after sunset; in those cases a <c>null</c> is returned. Days without a sunrise
-    /// or sunset (polar day or night) are not affected.
+    /// href="https://en.wikipedia.org/wiki/Daylight_saving_time">Daylight saving time</a>. On very short polar days, where there is a
+    /// sunrise and sunset, fixed local <em>chatzos</em> can fall before sunrise or after sunset; in those cases a <c>null</c> is
+    /// returned. Days without a sunrise or sunset (polar day or night) are not affected, and like
+    /// <see cref="ZmanimCalendar.GetChatzosHayom"/>, it will return its zman in polar winter or summer.
     /// </summary>
     /// <returns>the <see cref="DateTimeOffset"/> representing the local <em>chatzos</em>, or <c>null</c> if it is before sunrise or after sunset.</returns>
     /// <seealso cref="GeoLocation.GetLocalMeanTimeOffset"/>
