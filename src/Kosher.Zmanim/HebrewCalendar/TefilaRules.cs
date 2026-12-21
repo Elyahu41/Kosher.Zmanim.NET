@@ -168,6 +168,10 @@ public class TefilaRules
     /// <seealso cref="IsTachanunRecitedShivasYemeiHamiluim"/>
     /// <seealso cref="IsTachanunRecitedWeekOfPurim"/>
     /// <seealso cref="IsTachanunRecitedWeekOfHod"/>
+    /// <remarks>
+    /// <em>Tachanun</em> is not recited on <see cref="JewishCalendar.PurimMeshulash"><em>Purim Meshulash</em></see> in a
+    /// <see cref="JewishCalendar.IsMukafChoma">mukaf choma</see>. This may be changed or removed in the future.
+    /// </remarks>
     public bool IsTachanunRecitedShacharis(JewishCalendar jewishCalendar)
     {
         int holidayIndex = jewishCalendar.GetYomTovIndex();
@@ -185,7 +189,8 @@ public class TefilaRules
                                 || day >= (!jewishCalendar.InIsrael && !tachanunRecited13SivanOutOfIsrael ? 14
                                         : 13))))
                 && !jewishCalendar.IsErevYomTov() && (!jewishCalendar.IsYomTov() || (jewishCalendar.IsTaanis()
-                        && (tachanunRecitedPesachSheni || holidayIndex != JewishCalendar.PesachSheni)))
+                        && (tachanunRecitedPesachSheni || holidayIndex != JewishCalendar.PesachSheni))
+                        || (holidayIndex == JewishCalendar.PurimMeshulash && !jewishCalendar.IsMukafChoma))
                 && (jewishCalendar.InIsrael || tachanunRecitedPesachSheni || tachanunRecited15IyarOutOfIsrael
                         || jewishCalendar.JewishMonth != JewishDate.Iyar || day != 15)
                 && holidayIndex != JewishCalendar.TishaBeav && !jewishCalendar.IsIsruChag()

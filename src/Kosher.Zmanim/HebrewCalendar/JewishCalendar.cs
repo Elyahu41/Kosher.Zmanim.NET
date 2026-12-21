@@ -202,6 +202,16 @@ public class JewishCalendar : JewishDate
     public const int Behab = 37;
 
     /// <summary>
+    /// <em>Purim Meshulash</em>, the Sunday 16th of Adar (or Adar II on leap years) after <see cref="ShushanPurim"/> falls on
+    /// <em>Shabbos</em>. In walled cities such as Yerushalayim, Purim is then spread over three days: the <em>Megillah</em>
+    /// is read and <em>matanos la'evyonim</em> are given on Friday, <em>Al Hanissim</em> is said on <em>Shabbos</em>, and
+    /// the <em>seudah</em> and <em>mishloach manos</em> are on Sunday. This is returned by <see cref="GetYomTovIndex"/>
+    /// whether or not the location is a <see cref="IsMukafChoma">mukaf choma</see>.
+    /// </summary>
+    /// <seealso cref="IsPurimMeshulash"/>
+    public const int PurimMeshulash = 38;
+
+    /// <summary>
     /// Is the calendar set to Israel, where some holidays have different rules.
     /// </summary>
     /// <seealso cref="InIsrael"/>
@@ -1115,6 +1125,10 @@ public class JewishCalendar : JewishDate
                     {
                         return ShushanPurim;
                     }
+                    if (day == 16 && dayOfWeek == Weekday.Sunday)
+                    {
+                        return PurimMeshulash;
+                    }
                 }
                 else
                 { // else if a leap year
@@ -1142,6 +1156,10 @@ public class JewishCalendar : JewishDate
                 if (day == 15)
                 {
                     return ShushanPurim;
+                }
+                if (day == 16 && dayOfWeek == Weekday.Sunday)
+                {
+                    return PurimMeshulash;
                 }
                 break;
         }
@@ -1579,6 +1597,18 @@ public class JewishCalendar : JewishDate
         {
             return GetYomTovIndex() == Purim;
         }
+    }
+
+    /// <summary>
+    /// Returns if the day is <em>Purim Meshulash</em>, the Sunday 16th of Adar (or Adar II on leap years) after
+    /// <em>Shushan Purim</em> falls on <em>Shabbos</em>. This is returned regardless of <see cref="IsMukafChoma"/>, and
+    /// <see cref="IsPurim"/> returns false on this day.
+    /// </summary>
+    /// <returns>if the day is <em>Purim Meshulash</em></returns>
+    /// <seealso cref="PurimMeshulash"/>
+    public virtual bool IsPurimMeshulash()
+    {
+        return GetYomTovIndex() == PurimMeshulash;
     }
 
     /// <summary>

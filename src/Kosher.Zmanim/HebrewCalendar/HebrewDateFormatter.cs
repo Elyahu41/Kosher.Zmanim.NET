@@ -325,7 +325,7 @@ public class HebrewDateFormatter
             "Chol Hamoed Succos", "Hoshana Rabbah", "Shemini Atzeres", "Simchas Torah", "Erev Chanukah", "Chanukah",
             "Tenth of Teves", "Tu B'Shvat", "Fast of Esther", "Purim", "Shushan Purim", "Purim Katan", "Rosh Chodesh",
             "Yom HaShoah", "Yom Hazikaron", "Yom Ha'atzmaut", "Yom Yerushalayim", "Lag B'Omer", "Shushan Purim Katan",
-            "Isru Chag"};
+            "Isru Chag", "Yom Kippur Katan", "BeHaB", "Purim Meshulash"};
 
     /// <summary>
     /// Returns the array of <em>Yomim Tovim</em> (holidays) transliterated into Latin chars. This is used by the <see cref="FormatYomTov"/> when formatting the <em>Yom Tov</em> string. The default list of months usesnAshkenazi
@@ -334,7 +334,8 @@ public class HebrewDateFormatter
     /// "Tishah B'Av", "Tu B'Av", "Erev Rosh Hashana", "Rosh Hashana", "Fast of Gedalyah", "Erev Yom Kippur", "Yom Kippur", "Erev
     /// Succos", "Succos", "Chol Hamoed Succos", "Hoshana Rabbah", "Shemini Atzeres", "Simchas Torah", "Erev Chanukah", "Chanukah",
     /// "Tenth of Teves", "Tu B'Shvat", "Fast of Esther", "Purim", "Shushan Purim",m"Purim Katan", "Rosh Chodesh", "Yom HaShoah",
-    /// "Yom Hazikaron", "Yom Ha'atzmaut", "Yom Yerushalayim", "Lag B'Omer", "Shushan Purim Katan", "Isru Chag"]</c>.
+    /// "Yom Hazikaron", "Yom Ha'atzmaut", "Yom Yerushalayim", "Lag B'Omer", "Shushan Purim Katan", "Isru Chag",
+    /// "Yom Kippur Katan", "BeHaB", "Purim Meshulash"]</c>.
     /// </summary>
     /// <value>the transliteratedHolidays to set. Ensure that the sequence exactly matches the list returned
     ///         by the default.</value>
@@ -346,7 +347,8 @@ public class HebrewDateFormatter
     /// "Tishah B'Av", "Tu B'Av", "Erev Rosh Hashana", "Rosh Hashana", "Fast of Gedalyah", "Erev Yom Kippur", "Yom Kippur", "Erev
     /// Succos", "Succos", "Chol Hamoed Succos", "Hoshana Rabbah", "Shemini Atzeres", "Simchas Torah", "Erev Chanukah", "Chanukah",
     /// "Tenth of Teves", "Tu B'Shvat", "Fast of Esther", "Purim", "Shushan Purim", "Purim Katan", "Rosh Chodesh", "Yom HaShoah",
-    /// "Yom Hazikaron", "Yom Ha'atzmaut", "Yom Yerushalayim", "Lag B'Omer", "Shushan Purim Katan", "Isru Chag"]</c>.
+    /// "Yom Hazikaron", "Yom Ha'atzmaut", "Yom Yerushalayim", "Lag B'Omer", "Shushan Purim Katan", "Isru Chag",
+    /// "Yom Kippur Katan", "BeHaB", "Purim Meshulash"]</c>.
     /// </remarks>
     /// <seealso cref="TransliteratedMonthList"/>
     /// <seealso cref="FormatYomTov"/>
@@ -361,7 +363,8 @@ public class HebrewDateFormatter
     /// Hebrew <em>Yomim Tovim</em> (holidays) array in the following format.<br/>
     /// <c>&#x200F;["ערב פסח", "פסח", "חול המועד פסח", "פסח שני", "ערב שבועות", "שבועות", "שבעה עשר בתמוז", "תשעה באב", "ט״ו באב", "ערב ראש השנה", "ראש השנה",
     /// "צום גדליה", "ערב יום כיפור", "יום כיפור", "ערב סוכות", "סוכות", "חול המועד סוכות", "הושענא רבה", "שמיני עצרת", "שמחת תורה", "ערב חנוכה", "חנוכה", "עשרה בטבת",
-    /// "ט״ו בשבט", "תענית אסתר", "פורים", "שושן פורים", "פורים קטן", "ראש חודש", "יום השואה", "יום הזיכרון", "יום העצמאות", "יום ירושלים", "ל״ג בעומר", "שושן פורים קטן"]</c>
+    /// "ט״ו בשבט", "תענית אסתר", "פורים", "שושן פורים", "פורים קטן", "ראש חודש", "יום השואה", "יום הזיכרון", "יום העצמאות", "יום ירושלים", "ל״ג בעומר", "שושן פורים קטן", "אסרו חג",
+    /// "יום כיפור קטן", "בה״ב", "פורים משולש"]</c>
     /// </summary>
     private string[] hebrewHolidays = { "ערב פסח", "פסח",
             "חול המועד פסח",
@@ -388,7 +391,10 @@ public class HebrewDateFormatter
             "יום ירושלים",
             "ל״ג בעומר",
             "שושן פורים קטן",
-            "אסרו חג"};
+            "אסרו חג",
+            "יום כיפור קטן",
+            "בה״ב",
+            "פורים משולש"};
 
     /// <summary>
     /// The transliterated <em>tekufa</em> names.
@@ -415,7 +421,9 @@ public class HebrewDateFormatter
             return hebrewFormat ? (FormatHebrewNumber(dayOfChanukah) + " " + hebrewHolidays[index])
                     : (transliteratedHolidays[index] + " " + dayOfChanukah);
         }
-        return index == -1 ? "" : hebrewFormat ? hebrewHolidays[index] : transliteratedHolidays[index];
+        string[] holidays = hebrewFormat ? hebrewHolidays : transliteratedHolidays;
+        // a list set with TransliteratedHolidayList before Purim Meshulash was added may not have all the holidays
+        return index == -1 || index >= holidays.Length ? "" : holidays[index];
     }
 
     /// <summary>
