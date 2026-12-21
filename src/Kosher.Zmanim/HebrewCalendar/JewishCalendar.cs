@@ -202,6 +202,16 @@ public class JewishCalendar : JewishDate
     public const int Behab = 37;
 
     /// <summary>
+    /// <em>Purim Meshulash</em>, the Sunday 16th of Adar (or Adar II on leap years) after <see cref="ShushanPurim"/> falls on
+    /// <em>Shabbos</em>. In walled cities such as Yerushalayim, Purim is then spread over three days: the <em>Megillah</em>
+    /// is read and <em>matanos la'evyonim</em> are given on Friday, <em>Al Hanissim</em> is said on <em>Shabbos</em>, and
+    /// the <em>seudah</em> and <em>mishloach manos</em> are on Sunday. This is returned by <see cref="GetYomTovIndex"/>
+    /// whether or not the location is a <see cref="IsMukafChoma">mukaf choma</see>.
+    /// </summary>
+    /// <seealso cref="IsPurimMeshulash"/>
+    public const int PurimMeshulash = 38;
+
+    /// <summary>
     /// Is the calendar set to Israel, where some holidays have different rules.
     /// </summary>
     /// <seealso cref="InIsrael"/>
@@ -214,6 +224,13 @@ public class JewishCalendar : JewishDate
     /// <seealso cref="IsMukafChoma"/>
     /// <seealso cref="IsMukafChoma"/>
     private bool isMukafChoma = false;
+
+    /// <summary>
+    /// Is the calendar set to have a safek (doubtful) Purim <em>demukafim</em>, where Purim is celebrated (mainly) on the 14th
+    /// and the 15th of Adar.
+    /// </summary>
+    /// <seealso cref="IsSafekMukafChoma"/>
+    private bool isSafekMukafChoma = false;
 
     /// <summary>
     /// Is the calendar set to use modern Israeli holidays such as Yom Haatzmaut.
@@ -643,6 +660,24 @@ public class JewishCalendar : JewishDate
     {
         get => isMukafChoma;
         set => isMukafChoma = value;
+    }
+
+    /// <summary>
+    /// Returns if the city is set as a city that may have been surrounded by a wall from the time of Yehoshua, and has the
+    /// status of a "Safek Mukaf Choma", where Purim is celebrated (mainly) on both the 14th and the 15th of Adar. There are
+    /// multiple cities in Israel that have this status. This is not part of KosherJava; it comes from KosherSwift.
+    /// </summary>
+    /// <value>if the city may have been surrounded by a wall from the time of Yehoshua.</value>
+    /// <remarks>
+    /// <see cref="IsMukafChoma"/> takes precedence if both are set. This only changes <see cref="IsPurim"/>; it does not change
+    /// <see cref="TefilaRules"/>.
+    /// </remarks>
+    /// <seealso cref="IsMukafChoma"/>
+    /// <seealso cref="IsPurim"/>
+    public bool IsSafekMukafChoma
+    {
+        get => isSafekMukafChoma;
+        set => isSafekMukafChoma = value;
     }
 
 
@@ -1115,6 +1150,10 @@ public class JewishCalendar : JewishDate
                     {
                         return ShushanPurim;
                     }
+                    if (day == 16 && dayOfWeek == Weekday.Sunday)
+                    {
+                        return PurimMeshulash;
+                    }
                 }
                 else
                 { // else if a leap year
@@ -1142,6 +1181,10 @@ public class JewishCalendar : JewishDate
                 if (day == 15)
                 {
                     return ShushanPurim;
+                }
+                if (day == 16 && dayOfWeek == Weekday.Sunday)
+                {
+                    return PurimMeshulash;
                 }
                 break;
         }
@@ -1564,21 +1607,38 @@ public class JewishCalendar : JewishDate
 
     /// <summary>
     /// Returns if the day is Purim (<a href="https://en.wikipedia.org/wiki/Purim#Shushan_Purim">Shushan Purim</a>
-    /// in a mukaf choma and regular Purim in a non-mukaf choma).
+    /// in a mukaf choma and regular Purim in a non-mukaf choma. On both days if <see cref="IsSafekMukafChoma"/> is true).
     /// </summary>
-    /// <returns>if the day is Purim (Shushan Purim in a mukaf choma and regular Purim in a non-mukaf choma)</returns>
+    /// <returns>if the day is Purim (Shushan Purim in a mukaf choma and regular Purim in a non-mukaf choma, or on both days
+    /// if <see cref="IsSafekMukafChoma"/> is true)</returns>
     /// <seealso cref="IsMukafChoma"/>
-    /// <seealso cref="IsMukafChoma"/>
+    /// <seealso cref="IsSafekMukafChoma"/>
     public virtual bool IsPurim()
     {
         if (isMukafChoma)
         {
             return GetYomTovIndex() == ShushanPurim;
         }
+        else if (isSafekMukafChoma)
+        {
+            return GetYomTovIndex() == Purim || GetYomTovIndex() == ShushanPurim;
+        }
         else
         {
             return GetYomTovIndex() == Purim;
         }
+    }
+
+    /// <summary>
+    /// Returns if the day is <em>Purim Meshulash</em>, the Sunday 16th of Adar (or Adar II on leap years) after
+    /// <em>Shushan Purim</em> falls on <em>Shabbos</em>. This is returned regardless of <see cref="IsMukafChoma"/>, and
+    /// <see cref="IsPurim"/> returns false on this day.
+    /// </summary>
+    /// <returns>if the day is <em>Purim Meshulash</em></returns>
+    /// <seealso cref="PurimMeshulash"/>
+    public virtual bool IsPurimMeshulash()
+    {
+        return GetYomTovIndex() == PurimMeshulash;
     }
 
     /// <summary>
